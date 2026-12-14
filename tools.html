@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · The Gold Protocol</title>
+<meta name="description" content="Free trading tools: a live world session clock in Bangladesh or Greece time and a position size calculator for gold, Bitcoin, forex, silver and oil.">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashrafulislamshawon1971-afk.github.io/the-gold-protocol/tools.html">
+<meta property="og:image" content="https://ashrafulislamshawon1971-afk.github.io/the-gold-protocol/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="The Gold Protocol Academy">
+<meta property="og:description" content="Signal na, market bujhte shikhun. Free trading academy in English and Bangla. Trade, analyze, discipline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 2 37 8v13c0 10-7 17-17 21C10 38 3 31 3 21V8z' fill='%23111' stroke='%23f2b705' stroke-width='3'/%3E%3Crect x='12' y='16' width='4' height='12' fill='%23f2b705'/%3E%3Crect x='18' y='12' width='4' height='16' fill='%23f2b705'/%3E%3Crect x='24' y='18' width='4' height='9' fill='%23f2b705'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--soft:#f6f5f1;--ink:#111111;--ink2:#3c3c3c;--mut:#6b6b6b;--line:#e6e3da;--blk:#0d0d0d;--blk2:#171717;--gold:#f2b705;--gold2:#ffd24a;--gold3:#c48f00;--red:#d6372b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,.pop{font-family:Poppins,Inter,sans-serif}
+h1{font-weight:900;font-style:italic;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-1.5px}
+h2{font-weight:800;font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-.8px}
+h3{font:700 20px/1.3 Poppins,sans-serif}
+.g{color:var(--gold)}
+.bn{display:block;font-family:"Hind Siliguri",sans-serif;color:var(--mut);font-size:.94em;font-weight:500;margin-top:3px;letter-spacing:0;font-style:normal}
+.gbn{display:block;font:700 clamp(19px,2vw,24px)/1.35 "Hind Siliguri",sans-serif;color:var(--gold3);margin-top:8px;letter-spacing:0}
+.dark .gbn{color:var(--gold)}
+.band{padding-block:clamp(56px,8vw,110px);padding-inline:max(5vw,16px);position:relative}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.mut{color:var(--mut)}
+.soft{background:var(--soft)}
+.dark{background:var(--blk);color:#f2f2f2}
+.dark .mut,.dark .bn{color:#a7a7a7}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head>p{max-width:34em}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px Poppins;letter-spacing:.5px;color:var(--ink)}
+.kick:before{content:"";width:28px;height:3px;background:var(--gold)}
+.dark .kick{color:#fff}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.wm{font:900 italic 21px/1 Poppins,sans-serif;letter-spacing:-.4px}
+.wm small{display:block;font:700 9.5px Poppins;letter-spacing:2.6px;color:var(--mut);font-style:normal;margin-top:4px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--ink2);font-size:15px;font-weight:600}
+nav ul a:hover{color:var(--gold3)}
+@media(max-width:1060px){nav ul{display:none}nav .btn{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:700 16px Poppins;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#111;box-shadow:0 10px 24px rgba(242,183,5,.35)}
+.btn.k{background:var(--ink);color:#fff}
+.btn.o{background:transparent;color:var(--ink)}
+.dark .btn.o{color:#fff;border-color:#fff}
+nav .btn{min-height:42px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{overflow:hidden;background:#fff;padding-top:clamp(30px,4vw,60px);padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,40px);align-items:end}
+@media(max-width:940px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero .txt{padding-bottom:clamp(40px,5vw,70px)}
+.shield{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.shield:before,.shield:after{content:"";height:3px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+.shield:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.tagl{font:700 clamp(13px,1.4vw,16px) Poppins;letter-spacing:4px;margin-top:16px}
+.tagl i{font-style:normal;color:var(--gold);margin:0 8px}
+.brush{display:inline-block;margin-top:22px;background:var(--blk);color:#fff;font:700 clamp(18px,2vw,24px) "Hind Siliguri";padding:10px 26px 12px;clip-path:polygon(2% 12%,10% 0,100% 6%,97% 50%,100% 92%,88% 100%,0 94%,3% 55%);position:relative}
+.brush b{color:var(--gold)}
+.hero .lead{margin-top:24px;font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.stats div{font:800 22px Poppins}
+.stats small{display:block;font:600 13px Inter;color:var(--mut)}
+.stats small .bn{display:inline;font-size:13px}
+.pic{position:relative;align-self:stretch;min-height:520px}
+@media(max-width:940px){.pic{min-height:440px}}
+.pic .stripe{position:absolute;inset:0 -10vw 0 8%;background:var(--blk);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)}
+.pic .stripe:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,var(--gold) 38.4%,var(--gold) 39.4%,transparent 39.8%)}
+.pic svg.cd{position:absolute;right:-2%;bottom:0;width:70%;height:auto;opacity:.95}
+.pic .ph{position:absolute;left:4%;bottom:0;width:min(86%,440px);border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25);border:4px solid #fff;border-bottom:0}
+.pic .ph img{display:block;width:100%;height:auto}
+.pic .badge{position:absolute;right:6%;top:12%;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 14px 30px rgba(0,0,0,.25);font:700 14px Poppins;display:flex;gap:10px;align-items:center}
+.pic .badge2{top:auto;bottom:16%;right:2%}
+.pic .badge i{width:34px;height:34px;border-radius:10px;background:var(--gold);display:grid;place-items:center;font-style:normal}
+.pic .badge small{display:block;font:500 12px Inter;color:var(--mut)}
+.goldline{height:6px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold3))}
+
+/* ticker */
+.tick{background:var(--blk);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;gap:44px;padding:14px 0;animation:mv 45s linear infinite}
+.tick span{font:600 14px Poppins;color:#ddd;display:inline-flex;gap:10px;align-items:center}
+.tick b{color:var(--gold)}
+.tick span:before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+@keyframes mv{to{transform:translateX(-50%)}}
+
+/* paths */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:940px){.paths{grid-template-columns:minmax(0,1fr)}}
+.lv{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.lv .top{padding:24px 24px 20px;background:var(--blk);color:#fff;position:relative;overflow:hidden}
+.lv .top:after{content:"";position:absolute;right:-40px;top:0;bottom:0;width:120px;background:linear-gradient(115deg,transparent 45%,var(--gold) 46%,var(--gold) 50%,transparent 51%)}
+.lv .lvl{font:800 13px Poppins;color:var(--gold);letter-spacing:1px}
+.lv h3{font-size:24px;margin-top:6px}
+.lv .top .bn{color:#bdbdbd}
+.lv ol{list-style:none;margin:0;padding:10px 24px 18px;counter-reset:m}
+.lv li{counter-increment:m;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.lv li:last-child{border:0}
+.lv li:before{content:counter(m,decimal-leading-zero);font:800 13px Poppins;color:var(--gold3);padding-top:2px}
+.lv li .bn{font-size:14px}
+.lv .ft{margin-top:auto;padding:16px 24px;background:var(--soft);font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lv .ft b{color:var(--ink)}
+
+/* courses */
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:940px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cg{grid-template-columns:minmax(0,1fr)}}
+.cc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.cc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.cc .im{aspect-ratio:16/9;background:var(--blk);position:relative}
+.cc .im svg{position:absolute;inset:0;width:100%;height:100%}
+.cc .im .lb{position:absolute;left:14px;top:14px;background:var(--gold);color:#111;font:800 12px Poppins;border-radius:6px;padding:4px 9px}
+.cc .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc .meta{display:flex;gap:14px;flex-wrap:wrap;font:600 13px Inter;color:var(--mut)}
+.cc .meta span{display:inline-flex;gap:6px;align-items:center}
+.cc p{font-size:15px;color:var(--ink2)}
+.cc .fx{margin-top:auto;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.cc .fx b{color:var(--gold3)}
+.cc .fx .src{display:block;margin-top:6px}
+
+/* numbers */
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.kf{grid-template-columns:minmax(0,1fr)}}
+.k{border:1px solid #2a2a2a;background:var(--blk2);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.k .n{font:900 italic clamp(44px,5vw,62px)/1 Poppins;color:var(--gold);letter-spacing:-1px}
+.k .n small{font-size:.42em;font-style:normal;font-weight:700;color:#fff;margin-left:6px}
+.k p{font-size:16px}
+.k .src{margin-top:auto;border-top:1px solid #2a2a2a;padding-top:12px;color:#9a9a9a}
+.dsl{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.8}
+.dsl:before{content:"";position:absolute;right:-14%;top:-20%;width:34%;height:140%;background:linear-gradient(115deg,transparent 48%,rgba(242,183,5,.9) 48.5%,rgba(242,183,5,.9) 49.2%,transparent 49.7%)}
+
+/* tools */
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.tg{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.panel h3 i{width:36px;height:36px;border-radius:10px;background:var(--blk);display:grid;place-items:center;flex:none}
+.now{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.now b{font:900 italic clamp(30px,3.6vw,42px) Poppins}
+.tz{display:flex;gap:6px}
+.tz button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:600 14px Poppins;cursor:pointer}
+.tz button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.row .nm{font-weight:700;font-size:15px}
+.row .nm small{display:block;color:var(--mut);font-weight:500;font-size:13px;font-family:"Hind Siliguri"}
+.trk{position:relative;height:28px;background:var(--soft);border-radius:8px;overflow:hidden}
+.trk .s{position:absolute;top:0;bottom:0;border-radius:8px;background:#d9d6cc}
+.trk .s.open{background:var(--gold)}
+.trk .nw{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.st{font-size:13px;color:var(--mut);margin-top:2px}
+.st.o{color:var(--gold3);font-weight:700}
+.axis{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font:500 12px Inter;color:var(--mut);margin-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.ov{margin-top:16px;padding:12px 14px;border-radius:12px;background:#fff8e0;border:1px solid #f3dc8a;font-size:15px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label .bn{display:inline;font-size:14px;margin-left:6px}
+.f{margin-bottom:14px}
+input,select{width:100%;min-height:48px;font:600 16px Inter;color:var(--ink);background:#fff;border:1px solid #d6d2c6;border-radius:12px;padding:0 14px}
+input:focus,select:focus{border-color:var(--gold3);outline:none;box-shadow:0 0 0 3px rgba(242,183,5,.3)}
+.res{margin-top:18px;background:var(--blk);color:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.res .lot{font:900 italic clamp(48px,6vw,72px)/1 Poppins;color:var(--gold)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.kv div{background:#1d1d1d;border-radius:12px;padding:10px 12px}
+.kv b{display:block;font:800 20px Poppins}
+.kv small{color:#aaa;font-size:13px}
+.warn{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* lessons visual */
+.eg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.eg{grid-template-columns:minmax(0,1fr)}}
+.eg .panel svg{width:100%;height:auto;display:block;margin-top:12px}
+
+/* episode */
+.ep{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.ep{grid-template-columns:minmax(0,1fr)}}
+.thumb{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);border:2px solid #2a2a2a}
+.thumb svg{width:100%;height:auto;display:block}
+.steps{display:grid;gap:12px;margin-top:20px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.step i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--gold);color:#111;display:grid;place-items:center;font:800 15px Poppins}
+.pill{display:inline-block;background:var(--gold);color:#111;font:800 13px Poppins;border-radius:8px;padding:4px 10px}
+
+/* principles + scams */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.col{border-radius:22px;padding:28px;border:1px solid var(--line);background:#fff}
+.col.n{background:var(--blk);color:#fff;border-color:var(--blk)}
+.col.n .bn{color:#aaa}
+.col h3{font-size:24px;margin-bottom:16px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.col li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.col li svg{flex:none;margin-top:4px}
+.sc{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.sc{grid-template-columns:minmax(0,1fr)}}
+.phone{max-width:320px;margin:0 auto;width:100%}
+.phone svg{width:100%;height:auto;display:block}
+.flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.flags{grid-template-columns:minmax(0,1fr)}}
+.fl{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:18px}
+.fl h3{font-size:17px}
+.fl p{font-size:15px;color:var(--ink2);margin-top:6px}
+
+/* facts */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.ff{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:480px){.ff{grid-template-columns:minmax(0,1fr)}}
+.ring{width:110px;height:110px}
+.ff .num{font:900 italic clamp(36px,4.4vw,52px)/1 Poppins}
+.ff p{margin-top:8px;font-size:16px}
+.ff .src{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+
+/* founder */
+.fo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+@media(max-width:700px){.fo{grid-template-columns:minmax(0,1fr)}}
+.fo .av{width:200px;height:200px;border-radius:50%;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 0 6px #1d1d1d}
+.fo .av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fo .nm{font:900 italic clamp(34px,4.4vw,52px)/1 Poppins}
+.fo .role{font-weight:600;color:#bbb;margin-top:8px}
+.quote{margin-top:20px;padding:18px 22px;border-left:4px solid var(--gold);background:#161616;border-radius:0 14px 14px 0;font:600 clamp(18px,2vw,22px)/1.45 Poppins}
+
+/* glossary + faq */
+.glg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.glg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.glg{grid-template-columns:minmax(0,1fr)}}
+.term{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.term b{font:800 17px Poppins}
+.term b:after{content:"";display:block;width:24px;height:3px;background:var(--gold);margin:8px 0 4px}
+.term p{font-size:15px;color:var(--ink2)}
+.term .bn{font-size:14px}
+.qs{display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;position:relative;font:700 17px Poppins;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:14px;width:28px;height:28px;border-radius:8px;background:var(--gold);color:#111;display:grid;place-items:center;font:800 18px Poppins}
+details[open] summary:after{content:"–"}
+summary .bn{font-weight:500;font-family:"Hind Siliguri"}
+details>p{padding-bottom:6px;color:var(--ink2)}details>p.bn{padding-bottom:20px}
+
+/* follow + footer */
+.follow{text-align:center;overflow:hidden}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:860px;margin:34px auto 0;text-align:left}
+@media(max-width:700px){.links{grid-template-columns:minmax(0,1fr)}}
+.lk{display:flex;gap:16px;align-items:center;text-decoration:none;background:#171717;border:1px solid #2a2a2a;border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.lk:hover{border-color:var(--gold);transform:translateY(-3px)}
+.lk .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;flex:none}
+.lk b{font:700 20px Poppins}
+.lk small{display:block;color:#aaa;font-size:14px}
+footer{background:#070707;color:#ddd}
+.disc{border:1px solid #2a2a2a;border-radius:16px;padding:22px 24px;font-size:15px;color:#bbb}
+.disc b{color:var(--gold)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;font-size:15px;color:#999;align-items:center}
+@keyframes draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+.dr{stroke-dasharray:1200;animation:draw 2.4s .3s ease-out both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+nav ul a[aria-current=page]{color:#111;box-shadow:inset 0 -3px 0 var(--gold);padding-bottom:6px}
+.soon{display:inline-block;background:#111;color:var(--gold);font:800 11px Poppins;letter-spacing:.6px;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:3px}
+.cc .im .ss{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.75);color:#fff;font:700 12px Poppins;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 9px}
+.compact .cc p,.compact .cc .fx,.compact .cc .meta span:nth-child(2){display:none}
+.compact .lv li:nth-child(n+4){display:none}
+.more{margin-top:28px;display:flex;justify-content:center}
+.tease{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.tease{grid-template-columns:minmax(0,1fr)}}
+.tc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .2s,box-shadow .2s}
+.tc:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(0,0,0,.08);border-color:var(--gold)}
+.tc i{width:56px;height:56px;border-radius:14px;background:var(--blk);display:grid;place-items:center}
+.tc b{font:700 18px Poppins}
+.tc small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.tc em{font:800 24px Poppins;font-style:normal;color:var(--gold3)}
+.phead{padding-block:clamp(48px,7vw,96px)}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="The Gold Protocol Academy home">
+    <svg width="34" height="38" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 37 8v13c0 10-7 17-17 21C10 38 3 31 3 21V8z" fill="#111" stroke="#f2b705" stroke-width="3"/><path d="M14 13v17M20 9v20M26 15v13" stroke="#f2b705" stroke-width="1.5"/><rect x="12" y="16" width="4" height="11" rx="1" fill="#f2b705"/><rect x="18" y="12" width="4" height="14" rx="1" fill="#ffd24a"/><rect x="24" y="18" width="4" height="8" rx="1" fill="#f2b705"/></svg>
+    <span class="wm">The <span class="g">Gold</span> Protocol<small>ACADEMY</small></span>
+  </a>
+  <ul><li><a href="index.html">Home</a></li><li><a href="academy.html">Academy</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="resources.html">Resources</a></li></ul>
+  <a class="btn k" href="https://youtube.com/@traderaurenshawon" target="_blank" rel="noopener">Start free</a>
+</div></nav>
+<header class="band dark phead"><div class="dsl"></div><div class="in"><span class="kick">FREE TOOLS</span><h1 style="margin-top:16px;font-size:clamp(36px,5vw,62px)">Trader tools</h1><span class="gbn">ট্রেডারের টুল</span><p class="mut" style="margin-top:16px;max-width:40em">Know when each market is awake, and size every position from your risk, not from a feeling.<span class="bn">কোন মার্কেট কখন জাগে জানুন, আর অনুভূতি না, risk থেকে প্রতিটা পজিশনের সাইজ ঠিক করুন।</span></p></div></header><div class="goldline"></div>
+
+<section class="band" id="tools"><div class="in">
+  <div class="head" style="display:none">
+    <div><span class="kick">FREE TOOLS</span><h2 style="margin-top:12px">Tools every trader should use</h2><span class="gbn">প্রতিটা ট্রেডারের দরকারি টুল</span></div>
+    <p class="mut">Know when the market is awake, and size your position before you click buy.<span class="bn">মার্কেট কখন জাগে জানুন, আর buy চাপার আগে পজিশন সাইজ ঠিক করুন।</span></p>
+  </div>
+  <div class="tg">
+    <div class="panel" id="clock">
+      <h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2b705" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Live session clock</h3>
+      <span class="bn">লাইভ সেশন ঘড়ি</span>
+      <div class="now"><div><span class="mut" id="tzl">Bangladesh time</span><br><b id="clk">--:--</b></div>
+        <div class="tz"><button id="tz-bd" aria-pressed="true">Bangladesh</button><button id="tz-gr" aria-pressed="false">Greece</button></div></div>
+      <div class="rows" id="rows"></div>
+      <div class="axis"><span></span><div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+      <div class="ov" id="ov"></div>
+      <p class="note">Local business hours (Sydney 7–16, Tokyo 9–18, London 8–17, New York 8–17), daylight saving applied. Broker server times can differ. Crypto trades 24/7.<span class="bn">স্থানীয় অফিস সময় ধরে হিসাব। Broker-এর server time আলাদা হতে পারে। Crypto ২৪/৭ চলে।</span></p>
+    </div>
+    <div class="panel" id="calc">
+      <h3><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2b705" stroke-width="2.2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></i>Position size calculator</h3>
+      <span class="bn">লট সাইজ ক্যালকুলেটর</span>
+      <div style="margin-top:16px">
+        <div class="f"><label for="c-ins">Instrument <span class="bn">ইন্সট্রুমেন্ট</span></label><select id="c-ins"></select></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+          <div class="f"><label for="c-bal">Balance (USD) <span class="bn">ব্যালেন্স</span></label><input id="c-bal" type="number" inputmode="decimal" min="0" value="1000"></div>
+          <div class="f"><label for="c-risk">Risk % <span class="bn">ঝুঁকি</span></label><input id="c-risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
+        </div>
+        <div class="f" style="margin:0"><label for="c-sl" id="c-sll">Stop loss distance</label><input id="c-sl" type="number" inputmode="decimal" min="0" step="0.1" value="5"></div>
+      </div>
+      <div class="res">
+        <span style="color:#aaa">Position size · পজিশন সাইজ</span>
+        <div class="lot" id="c-lot">0.00</div><span style="color:#aaa" id="c-unit">lots</span>
+        <div class="kv"><div><b id="c-usd">$0</b><small>Money at risk · ঝুঁকির টাকা</small></div><div><b id="c-pv">$0</b><small id="c-pvl">Value per unit</small></div></div>
+      </div>
+      <p class="warn" id="c-msg"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="dsl"></div><div class="in">
+  <div class="head">
+    <div><span class="kick">THE BIG NUMBERS</span><h2 style="margin-top:12px">The facts behind the markets</h2><span class="gbn">মার্কেটের পেছনের আসল সংখ্যা</span></div>
+    <p class="mut">Every figure on this site links to its source.<span class="bn">এই সাইটের প্রতিটা সংখ্যার সাথে সূত্রের লিংক আছে।</span></p>
+  </div>
+  <div class="kf">
+    <div class="k"><div class="n">1,045<small>tonnes</small></div><p>of gold bought by central banks in 2024, the third year in a row above 1,000 tonnes.<span class="bn">২০২৪ সালে কেন্দ্রীয় ব্যাংকগুলো এত টন গোল্ড কিনেছে, টানা তৃতীয় বছর ১,০০০ টনের বেশি।</span></p><div class="src">Source: World Gold Council, Gold Demand Trends FY 2024 · <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024/central-banks" target="_blank" rel="noopener">gold.org</a></div></div>
+    <div class="k"><div class="n">$9.6<small>trillion a day</small></div><p>average global FX turnover in April 2025. The US dollar was on one side of 89% of all trades.<span class="bn">এপ্রিল ২০২৫-এ প্রতিদিন গড়ে এত ডলারের forex লেনদেন। ৮৯% ট্রেডের এক পাশে ছিল US ডলার।</span></p><div class="src">Source: BIS Triennial Survey 2025 · <a href="https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79" target="_blank" rel="noopener">bis.org</a></div></div>
+    <div class="k"><div class="n">21<small>million BTC</small></div><p>Bitcoin's fixed maximum supply. Since the April 2024 halving, each new block creates 3.125 BTC.<span class="bn">Bitcoin-এর সর্বোচ্চ সরবরাহ নির্দিষ্ট। এপ্রিল ২০২৪-এর halving-এর পর প্রতি ব্লকে ৩.১২৫ BTC তৈরি হয়।</span></p><div class="src">Source: Bitcoin whitepaper and protocol · <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">bitcoin.org</a></div></div>
+  </div>
+</div></section>
+
+<section class="band dark follow" style="border-top:1px solid #222"><div class="in">
+  <h2>Join the academy. It's free.</h2>
+  <span class="gbn">একাডেমিতে যোগ দিন। সম্পূর্ণ ফ্রি।</span>
+  <div class="links">
+    <a class="lk" href="https://youtube.com/@traderaurenshawon" target="_blank" rel="noopener">
+      <span class="ic" style="background:#2a1214"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z" fill="#e0524a"/><path d="M9.8 15.1 15.5 12 9.8 8.9z" fill="#fff"/></svg></span>
+      <span><b>YouTube</b><small>@traderaurenshawon · Lessons and Shorts<span class="bn">পাঠ ও Shorts</span></small></span>
+    </a>
+    <a class="lk" href="https://www.facebook.com/share/1ABfqbz11r/" target="_blank" rel="noopener">
+      <span class="ic" style="background:#121a33"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3b6ff0"/><path d="M13.4 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.1 1.2-1.1h1.2V5.9a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.7H9V13h2v6z" fill="#fff"/></svg></span>
+      <span><b>Facebook</b><small>The Gold Protocol page · Reels and discussion<span class="bn">Reels ও আলোচনা</span></small></span>
+    </a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div class="disc"><b>Disclaimer:</b> Everything on this website and on The Gold Protocol is for education only. It is not financial advice or a trading signal. Trading gold, forex, commodities and crypto carries high risk, and you can lose all of your capital. You are responsible for your own decisions.<br><br><b>সতর্কতা:</b> এই ওয়েবসাইট ও The Gold Protocol-এর সব কনটেন্ট শুধু শিক্ষামূলক। এটা কোনো financial advice বা trading signal নয়। Gold, forex, commodities ও crypto ট্রেডিং-এ উচ্চ ঝুঁকি আছে, আপনি পুরো বিনিয়োগ হারাতে পারেন। নিজের সিদ্ধান্তের দায় নিজের।</div>
+  <div class="foot"><span class="wm" style="font-size:18px;color:#fff">The <span class="g">Gold</span> Protocol</span><span>© 2026 · Founded by Auren Shawon · TRADE • ANALYZE • DISCIPLINE</span></div>
+</div></footer>
+<script>
+{
+const D={set innerHTML(v){},set textContent(v){},setAttribute(){},addEventListener(){},value:''};const $=id=>document.getElementById(id)||D;
+function rng(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s>>>0)%10000)/10000)}
+function series(seed,n,drift,vol){const r=rng(seed);let v=50,o=[];for(let i=0;i<n;i++){const op=v;v+=drift+(r()-.5)*vol;const hi=Math.max(op,v)+r()*vol*.5,lo=Math.min(op,v)-r()*vol*.5;o.push([op,hi,lo,v])}return o}
+function candles(C,x,y,w,h,o={}){const lo=Math.min(...C.map(c=>c[2])),hi=Math.max(...C.map(c=>c[1])),sx=w/C.length,Y=v=>y+h-(v-lo)/(hi-lo||1)*h;let s='';
+ C.forEach((c,i)=>{const[op,hh,l,cl]=c,up=cl>=op,cx=x+i*sx+sx/2,bw=Math.max(2,sx*.58),col=up?(o.up||'#f2b705'):(o.dn||'#8a8a8a');
+ s+=`<line x1="${cx}" x2="${cx}" y1="${Y(hh)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.4"/><rect x="${cx-bw/2}" y="${Y(Math.max(op,cl))}" width="${bw}" height="${Math.max(1.5,Math.abs(Y(op)-Y(cl)))}" rx="1" fill="${up?(o.up||'#f2b705'):(o.dnf||'#2b2b2b')}" stroke="${col}"/>`});return {s,Y,sx}}
+function line(C,x,y,w,h,col,fill){const v=C.map(c=>c[3]),lo=Math.min(...v),hi=Math.max(...v),p=v.map((q,i)=>`${(x+i*w/(v.length-1)).toFixed(1)},${(y+h-(q-lo)/(hi-lo||1)*h).toFixed(1)}`);
+ return (fill?`<path d="M${x},${y+h} L${p.join(' L')} L${x+w},${y+h}Z" fill="url(#${fill})"/>`:'')+`<polyline points="${p.join(' ')}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`}
+function bar(x,y,w,h,ag){const t=h*.38,i=w*.16;return `<g><path d="M${x+i},${y} L${x+w-i},${y} L${x+w},${y+t} L${x},${y+t}Z" fill="url(#${ag?'sT':'gT'})"/><path d="M${x},${y+t} L${x+w},${y+t} L${x+w},${y+h} L${x},${y+h}Z" fill="url(#${ag?'sF':'gF'})"/><path d="M${x},${y+t} L${x+w},${y+t}" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><text x="${x+w/2}" y="${y+t+(h-t)*.64}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${h*.2}" fill="${ag?'#4a5468':'#7a5a00'}" fill-opacity=".75">${ag?'999 Ag':'999.9'}</text></g>`}
+function coin(cx,cy,r,sym,c1,c2,id){return `<defs><radialGradient id="c${id}" cx=".35" cy=".3"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy+r*.12}" rx="${r}" ry="${r}" fill="${c2}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#c${id})"/><circle cx="${cx}" cy="${cy}" r="${r*.8}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><text x="${cx}" y="${cy+r*.34}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="${r}" fill="#fff">${sym}</text>`}
+const defs=`<defs><linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffd24a"/></linearGradient><linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcc2e"/><stop offset=".55" stop-color="#e0a100"/><stop offset="1" stop-color="#a87600"/></linearGradient><linearGradient id="sT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd5df"/></linearGradient><linearGradient id="sF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dde2ea"/><stop offset=".55" stop-color="#9ea8b8"/><stop offset="1" stop-color="#6e788a"/></linearGradient><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b705" stop-opacity=".35"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#f2b705" stop-opacity=".4"/><stop offset="1" stop-color="#f2b705" stop-opacity="0"/></radialGradient><radialGradient id="og"><stop offset="0" stop-color="#f7931a" stop-opacity=".45"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></radialGradient></defs>`;
+
+// hero candles behind photo
+$('cd').innerHTML=candles(series(5,22,.7,3.4),10,20,380,260).s;
+
+// ticker
+{const T=[['XAUUSD','Gold'],['BTCUSD','Bitcoin'],['EURUSD','Euro'],['GBPUSD','British pound'],['USDJPY','Japanese yen'],['ETHUSD','Ethereum'],['SOLUSD','Solana'],['XAGUSD','Silver'],['USOIL','WTI crude'],['UKOIL','Brent crude'],['DXY','US dollar index']];
+ const h=T.map(t=>`<span><b>${t[0]}</b>${t[1]}</span>`).join('');$('tk').innerHTML=h+h;}
+
+// learning paths
+{
+ const L=[['LEVEL 1','Foundation','ভিত্তি','Beginner · নতুনদের জন্য',[['What moves gold, and who trades it','গোল্ড কী দিয়ে নড়ে, কারা ট্রেড করে'],['Candles, timeframes and trend','ক্যান্ডেল, টাইমফ্রেম আর ট্রেন্ড'],['Support, resistance and sessions','সাপোর্ট, রেজিস্ট্যান্স আর সেশন'],['Lots, pips, spread and leverage','লট, pip, spread আর leverage'],['Your first demo account','প্রথম demo account']]],
+  ['LEVEL 2','Risk & Structure','রিস্ক ও স্ট্রাকচার','Intermediate · মাঝারি',[['Risk per trade and position sizing','প্রতি ট্রেডে risk আর পজিশন সাইজ'],['Market structure: highs, lows, breaks','মার্কেট স্ট্রাকচার: হাই, লো, ব্রেক'],['Liquidity and stop hunts','Liquidity আর stop hunt'],['News: CPI, NFP, rate decisions','নিউজ: CPI, NFP, সুদের হার'],['Psychology: FOMO, revenge, overtrading','সাইকোলজি: FOMO, রিভেঞ্জ, ওভারট্রেডিং']]],
+  ['LEVEL 3','Strategy & Review','স্ট্র্যাটেজি ও রিভিউ','Advanced · অ্যাডভান্সড',[['Session strategy: London Opening Range','সেশন স্ট্র্যাটেজি: লন্ডন ওপেনিং রেঞ্জ'],['Writing your own rule-based setup','নিজের নিয়মভিত্তিক setup লেখা'],['Backtesting honestly','সৎভাবে backtest'],['Journaling and weekly review','জার্নাল আর সাপ্তাহিক রিভিউ'],['Prop firm and funded account rules','Prop firm ও funded account-এর নিয়ম']]]];
+ $('pt').innerHTML=L.map(l=>`<div class="lv"><div class="top"><div class="lvl">${l[0]}</div><h3>${l[1]}</h3><span class="bn">${l[2]}</span></div><ol>${l[4].map(m=>`<li><span>${m[0]}<span class="bn">${m[1]}</span></span></li>`).join('')}</ol><div class="ft"><span><b>5 modules</b> · ৫টি মডিউল</span><span class="soon">COMING SOON</span><span>${l[3]}</span></div></div>`).join('');
+}
+
+// course tracks
+{
+ const S=(t,u)=>`<span class="src">Source: ${t} · <a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace('www.','')}</a></span>`;
+ const V={
+  gold:()=>{const k=candles(series(13,30,.5,3),16,30,300,140);return `<rect width="480" height="270" fill="#0d0d0d"/><ellipse cx="380" cy="210" rx="160" ry="90" fill="url(#glow)"/>${k.s}<g transform="translate(290 170)">${bar(0,40,110,46)}${bar(70,40,110,46)}${bar(35,6,110,46)}</g>`},
+  btc:()=>`<rect width="480" height="270" fill="#0d0d0d"/><ellipse cx="360" cy="135" rx="150" ry="120" fill="url(#og)"/>${candles(series(26,26,.35,6),16,40,260,190,{up:'#f7931a',dn:'#6b5a4a'}).s}${coin(360,130,72,'₿','#ffb347','#b85f00','b')}`,
+  fx:()=>`<rect width="480" height="270" fill="#0d0d0d"/>${line(series(31,50,.1,2.2),16,50,448,190,'#f2b705','af')}${line(series(40,50,-.08,2.2),16,60,448,180,'#7d9bff')}${line(series(52,50,.15,2.4),16,40,448,190,'#e0524a')}<g font-family="Poppins" font-weight="700" font-size="14"><text x="20" y="258" fill="#f2b705">EURUSD</text><text x="100" y="258" fill="#7d9bff">GBPUSD</text><text x="182" y="258" fill="#e0524a">USDJPY</text></g>`,
+  alt:()=>`<rect width="480" height="270" fill="#0d0d0d"/>${line(series(61,40,.25,4),16,60,448,180,'#9fb4ff')}${coin(130,140,52,'Ξ','#9aa8ff','#3c4bb0','e')}${coin(250,120,42,'S','#9b6bff','#22b98a','s')}${coin(360,150,46,'X','#6b7894','#1b2234','x')}`,
+  silver:()=>`<rect width="480" height="270" fill="#0d0d0d"/>${line(series(71,40,.2,3),16,40,280,170,'#dfe6f2')}<g transform="translate(270 140)">${bar(0,46,150,62,1)}${bar(40,0,150,62,1)}</g>`,
+  oil:()=>`<rect width="480" height="270" fill="#0d0d0d"/>${line(series(81,50,-.08,3),16,40,300,190,'#f2b705','af')}<g transform="translate(340 50)"><rect x="0" y="8" width="96" height="160" rx="12" fill="#1f1f1f" stroke="#444" stroke-width="2"/><rect x="0" y="40" width="96" height="9" fill="#f2b705"/><rect x="0" y="126" width="96" height="9" fill="#f2b705"/><ellipse cx="48" cy="10" rx="48" ry="11" fill="#333"/><path d="M48 70c-9 12-11 17-11 20a11 11 0 0 0 22 0c0-3-2-8-11-20z" fill="#f2b705"/></g>`
+ };
+ const C=[
+  ['gold','#1 FLAGSHIP','Gold Mastery','গোল্ড মাস্টারি','XAUUSD','12 modules','All levels','Why gold moves with the dollar and real rates, how sessions shape its day, and how to trade it with a written plan.','ডলার আর real rate-এর সাথে গোল্ড কেন নড়ে, সেশন কীভাবে দিন সাজায়, আর লিখিত প্ল্যানে কীভাবে ট্রেড করবেন।','<b>1,045 t</b> bought by central banks in 2024, the 15th straight year of net buying.',S('World Gold Council','https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024/central-banks')],
+  ['btc','#2','Bitcoin Essentials','বিটকয়েন এসেনশিয়ালস','BTCUSD','6 modules','Beginner+','A 24/7 market with a fixed supply and big swings. Learn halving cycles, weekend risk and why size must be smaller.','২৪/৭ চলা, সীমিত সরবরাহের, বড় ওঠানামার মার্কেট। Halving, সপ্তাহান্তের ঝুঁকি আর কেন সাইজ ছোট রাখবেন।','<b>21 million</b> maximum supply. Block reward is <b>3.125 BTC</b> since April 2024.',S('Bitcoin whitepaper','https://bitcoin.org/bitcoin.pdf')],
+  ['fx','#3','Forex Pairs','ফরেক্স পেয়ার','EURUSD · GBPUSD · USDJPY','8 modules','Beginner+','Interest rates from the Fed, ECB, Bank of England and Bank of Japan drive the majors. Learn to read CPI and NFP days.','Fed, ECB, Bank of England, Bank of Japan-এর সুদের হার মেজর pair চালায়। CPI আর NFP-এর দিন পড়তে শিখুন।','<b>$9.6 trillion</b> traded per day; the dollar is on one side of <b>89%</b> of trades.',S('BIS 2025','https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79')],
+  ['alt','#4','Crypto Beyond Bitcoin','অন্যান্য কয়েন','ETHUSD · SOLUSD · XRPUSD','5 modules','Intermediate','Altcoins often follow Bitcoin with bigger moves and thinner liquidity. Learn how to judge a coin before risking money.','Altcoin প্রায়ই Bitcoin-কে অনুসরণ করে, আরও বড় move আর কম liquidity নিয়ে। টাকা ঝুঁকিতে রাখার আগে কয়েন যাচাই শিখুন।','Ethereum moved to <b>proof-of-stake</b> in September 2022 ("The Merge").',S('ethereum.org','https://ethereum.org/en/roadmap/merge/')],
+  ['silver','#5','Silver','সিলভার','XAGUSD','4 modules','Intermediate','Half precious metal, half industrial metal. It usually follows gold, but faster and harder.','অর্ধেক মূল্যবান, অর্ধেক শিল্প ধাতু। সাধারণত গোল্ডের সাথে চলে, তবে আরও দ্রুত।','Industrial demand hit a record <b>680.5 Moz</b> in 2024, about 59% of total demand.',S('The Silver Institute','https://silverinstitute.org/silver-industrial-demand-reached-a-record-680-5-moz-in-2024/')],
+  ['oil','#6','Crude Oil','ক্রুড অয়েল','USOIL · UKOIL','4 modules','Intermediate','OPEC+ decisions set the supply story and weekly US inventory data can spike volatility every Wednesday.','OPEC+-এর সিদ্ধান্ত সরবরাহ ঠিক করে, আর প্রতি বুধবার US মজুদের ডেটায় volatility বাড়তে পারে।','The US EIA publishes the <b>Weekly Petroleum Status Report</b> on Wednesdays.',S('U.S. EIA','https://www.eia.gov/petroleum/supply/weekly/')]];
+ const ico=(p)=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${p}</svg>`;
+ $('cg').innerHTML=C.map(c=>`<article class="cc"><div class="im"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs}${V[c[0]]()}</svg><span class="lb">${c[1]}</span><span class="ss">Coming soon</span></div><div class="bd"><h3>${c[2]}<span class="bn">${c[3]}</span></h3><div class="meta"><span>${ico('<path d="M4 20V10M10 20V4M16 20v-7"/>')}${c[4]}</span><span>${ico('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16"/>')}${c[5]}</span><span>${ico('<path d="M12 3l9 5-9 5-9-5z"/>')}${c[6]}</span></div><p>${c[7]}<span class="bn">${c[8]}</span></p><div class="fx">${c[9]}${c[10]}</div></div></article>`).join('');
+}
+
+// sessions
+if(document.getElementById('rows')){
+ const S=[['Sydney','সিডনি','Australia/Sydney',7,16],['Tokyo','টোকিও','Asia/Tokyo',9,18],['London','লন্ডন','Europe/London',8,17],['New York','নিউইয়র্ক','America/New_York',8,17]];
+ const Z={bd:['Asia/Dhaka','Bangladesh time · বাংলাদেশ সময়','BD'],gr:['Europe/Athens','Greece time · গ্রিসের সময়','GR']};
+ let zone='bd';try{zone=localStorage.getItem('tgp-tz')||'bd'}catch(e){}
+ const off=tz=>{const d=new Date(),p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return Math.round((Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)-Math.floor(d.getTime()/60000)*60000)/60000)};
+ const fmt=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mi=m%60,ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${String(mi).padStart(2,'0')} ${ap}`};
+ function draw(){
+  const z=Z[zone]||Z.bd,bd=off(z[0]),now=new Date(),cur=((now.getUTCHours()*60+now.getUTCMinutes()+bd)%1440+1440)%1440;
+  $('clk').textContent=fmt(cur);$('tzl').textContent=z[1];
+  $('tz-bd').setAttribute('aria-pressed',zone=='bd');$('tz-gr').setAttribute('aria-pressed',zone=='gr');
+  const wd=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(now),day=wd.find(x=>x.type=='weekday').value,nh=+wd.find(x=>x.type=='hour').value;
+  const weekend=day=='Sat'||(day=='Sun'&&nh<17)||(day=='Fri'&&nh>=17);
+  const open=[];
+  $('rows').innerHTML=S.map(s=>{const o=off(s[2]),a=(((s[3]*60-o+bd)%1440)+1440)%1440,len=(s[4]-s[3])*60,isO=!weekend&&((cur-a+1440)%1440)<len;if(isO)open.push(s);
+   const seg=(x,l)=>`<div class="s ${isO?'open':''}" style="left:${x/14.4}%;width:${l/14.4}%"></div>`;
+   return `<div class="row"><div class="nm">${s[0]}<small>${s[1]}</small></div><div><div class="trk">${a+len>1440?seg(a,1440-a)+seg(0,a+len-1440):seg(a,len)}<div class="nw" style="left:${cur/14.4}%"></div></div><div class="st ${isO?'o':''}">${isO?'Open now · এখন খোলা':'Closed · বন্ধ'} · ${fmt(a)} – ${fmt(a+len)} ${z[2]}</div></div></div>`}).join('');
+  const n=open.map(s=>s[0]);
+  $('ov').innerHTML=weekend?'<b>Weekend: gold and forex are closed.</b> Crypto still trades.<span class="bn">সপ্তাহান্ত: গোল্ড আর forex বন্ধ। Crypto চলছে।</span>':
+   n.includes('London')&&n.includes('New York')?'<b>London–New York overlap is live.</b> Usually the most active window for gold and USD pairs.<span class="bn">লন্ডন-নিউইয়র্ক overlap চলছে। গোল্ড আর USD pair-এর সাধারণত সবচেয়ে সক্রিয় সময়।</span>':
+   `Open now: <b>${n.length?n.join(', '):'no major session'}</b><span class="bn">এখন খোলা: ${open.length?open.map(s=>s[1]).join(', '):'কোনো বড় সেশন না'}</span>`;
+ }
+ const set=z=>{zone=z;try{localStorage.setItem('tgp-tz',z)}catch(e){}draw()};
+ $('tz-bd').addEventListener('click',()=>set('bd'));$('tz-gr').addEventListener('click',()=>set('gr'));
+ draw();setInterval(draw,30000);
+}
+
+// calculator
+if(document.getElementById('c-ins')){
+ const I=[['XAUUSD','Gold · 100 oz per lot',100,'lots','Stop loss in price, e.g. 5 = a $5 move','SL দামের পার্থক্যে, যেমন 5 মানে $5','Per $1 move, 1 lot',5],
+  ['BTCUSD','Bitcoin · 1 BTC per lot',1,'BTC','Stop loss in price, e.g. 800','SL দামের পার্থক্যে, যেমন 800','Per $1 move, 1 BTC',800],
+  ['EURUSD','EUR/USD · 100,000 per lot',10,'lots','Stop loss in pips','SL pip-এ','Per pip, 1 lot',20],
+  ['GBPUSD','GBP/USD · 100,000 per lot',10,'lots','Stop loss in pips','SL pip-এ','Per pip, 1 lot',25],
+  ['ETHUSD','Ethereum · 1 ETH per lot',1,'ETH','Stop loss in price, e.g. 60','SL দামের পার্থক্যে, যেমন 60','Per $1 move, 1 ETH',60],
+  ['XAGUSD','Silver · 5,000 oz per lot',5000,'lots','Stop loss in price, e.g. 0.20','SL দামের পার্থক্যে, যেমন 0.20','Per $1 move, 1 lot',.2],
+  ['USOIL','WTI oil · 1,000 barrels per lot',1000,'lots','Stop loss in price, e.g. 0.80','SL দামের পার্থক্যে, যেমন 0.80','Per $1 move, 1 lot',.8]];
+ $('c-ins').innerHTML=I.map((x,i)=>`<option value="${i}">${x[0]} · ${x[1]}</option>`).join('');
+ let last=0;
+ try{const v=JSON.parse(localStorage.getItem('tgp-calc')||'null');if(v&&I[+v.i]){$('c-ins').value=v.i;$('c-bal').value=v.b;$('c-risk').value=v.r;$('c-sl').value=v.s;last=+v.i}}catch(e){}
+ function calc(e){
+  const i=+$('c-ins').value||0,x=I[i];
+  if(e&&e.target.id=='c-ins'&&i!==last)$('c-sl').value=x[7];last=i;
+  const b=+$('c-bal').value||0,r=+$('c-risk').value||0,sl=+$('c-sl').value||0,usd=b*r/100,lots=sl>0?usd/(sl*x[2]):0;
+  $('c-sll').innerHTML=`${x[4]}<span class="bn">${x[5]}</span>`;
+  $('c-lot').textContent=lots>0&&lots<.01?lots.toFixed(4):lots.toFixed(2);$('c-unit').textContent=x[3];
+  $('c-usd').textContent='$'+usd.toLocaleString('en-US',{maximumFractionDigits:2});$('c-pv').textContent='$'+x[2].toLocaleString('en-US');$('c-pvl').textContent=x[6];
+  $('c-msg').innerHTML=(r>2?'<b style="color:#d6372b;display:block">Above 2% per trade is aggressive. Many funded programs set tight daily loss limits.</b><span class="bn">প্রতি ট্রেডে ২%-এর বেশি risk আক্রমণাত্মক।</span>':'')+'<span style="display:block;margin-top:4px">Contract size and pip value differ by broker and account currency. Check your broker\'s contract specification.</span><span class="bn">Broker ভেদে contract size আর pip value আলাদা। নিজের broker-এর specification দেখে নিন।</span>';
+  try{localStorage.setItem('tgp-calc',JSON.stringify({i,b:$('c-bal').value,r:$('c-risk').value,s:$('c-sl').value}))}catch(err){}
+ }
+ ['c-ins','c-bal','c-risk','c-sl'].forEach(id=>$(id).addEventListener('input',calc));calc();
+}
+
+// anatomy
+{
+ const t=(x,y,a,b,anc='start')=>`<text x="${x}" y="${y}" font-family="Poppins" font-weight="700" font-size="14" fill="#111" text-anchor="${anc}">${a}</text><text x="${x}" y="${y+18}" font-family="Hind Siliguri" font-size="13" fill="#6b6b6b" text-anchor="${anc}">${b}</text>`;
+ const ld=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#b5b0a2" stroke-dasharray="3 4"/>`;
+ $('anat').innerHTML=`<line x1="160" x2="160" y1="30" y2="290" stroke="#c48f00" stroke-width="3"/><rect x="128" y="90" width="64" height="140" rx="6" fill="#f2b705"/>
+ <line x1="380" x2="380" y1="40" y2="280" stroke="#111" stroke-width="3"/><rect x="348" y="80" width="64" height="130" rx="6" fill="#111"/>
+ ${ld(160,30,70,30)}${t(10,24,'High','সর্বোচ্চ')}${ld(192,90,238,90)}${t(244,84,'Close','বন্ধ')}${ld(192,230,238,230)}${t(244,226,'Open','খোলা')}${ld(160,290,70,290)}${t(10,284,'Low','সর্বনিম্ন')}
+ ${ld(412,150,446,150)}${t(452,140,'Body','বডি')}${ld(380,58,446,58)}${t(452,50,'Wick','উইক')}
+ <text x="160" y="330" font-family="Poppins" font-weight="800" font-size="14" fill="#c48f00" text-anchor="middle">Bullish · বুলিশ</text><text x="380" y="330" font-family="Poppins" font-weight="800" font-size="14" fill="#111" text-anchor="middle">Bearish · বেয়ারিশ</text>`;
+}
+
+// emotion cycle
+{
+ const P=[['Hope','আশা'],['Greed','লোভ'],['Overconfidence','অতি-আত্মবিশ্বাস'],['Big loss','বড় লস'],['Revenge trade','রিভেঞ্জ ট্রেড'],['Fear','ভয়']];
+ const cx=260,cy=170,R=110;let s=`<defs><linearGradient id="cyg"><stop offset="0" stop-color="#f2b705"/><stop offset="1" stop-color="#d6372b"/></linearGradient></defs><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#eee9da" stroke-width="18"/><circle class="dr" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#cyg)" stroke-width="4"/>`;
+ P.forEach((p,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);s+=`<circle cx="${x}" cy="${y}" r="9" fill="${i>=3?'#d6372b':'#f2b705'}" stroke="#fff" stroke-width="2"/>`;
+  const tx=cx+(R+22)*Math.cos(a),ty=cy+(R+22)*Math.sin(a)+(Math.sin(a)>.5?10:Math.sin(a)<-.5?-14:0),anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end');
+  s+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-family="Poppins" font-weight="700" font-size="14" fill="#111">${p[0]}</text><text x="${tx}" y="${ty+17}" text-anchor="${anc}" font-family="Hind Siliguri" font-size="13" fill="#6b6b6b">${p[1]}</text>`});
+ s+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="17" fill="#111">Break it with</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="17" fill="#c48f00">written rules</text><text x="${cx}" y="${cy+38}" text-anchor="middle" font-family="Hind Siliguri" font-size="13" fill="#6b6b6b">লিখিত নিয়মে চক্র ভাঙুন</text>`;
+ $('cyc').innerHTML=s;
+}
+
+// episode
+{
+ const C=series(3,30,.45,3),k=candles(C,200,150,410,170),bx=200+9*k.sx,bw=6*k.sx,sg=C.slice(9,15),top=k.Y(Math.max(...sg.map(c=>c[1]))),bot=k.Y(Math.min(...sg.map(c=>c[2])));
+ $('th').innerHTML=defs+`<rect width="640" height="360" fill="#0d0d0d"/><path d="M470 0H640V360H330Z" fill="#161616"/><path d="M466 0h14L340 360h-14Z" fill="#f2b705"/><ellipse cx="420" cy="250" rx="240" ry="110" fill="url(#glow)" opacity=".6"/>
+ <rect x="${bx}" y="${top}" width="${bw}" height="${bot-top}" fill="rgba(242,183,5,.15)" stroke="#f2b705" stroke-width="2" stroke-dasharray="6 5"/>${k.s}
+ <text x="32" y="84" fill="#f2b705" font-family="Hind Siliguri" font-weight="700" font-size="56">লন্ডনের বক্স</text>
+ <text x="34" y="120" fill="#fff" font-family="Poppins" font-style="italic" font-weight="900" font-size="24">London Opening Range</text>
+ <text x="34" y="146" fill="#aaa" font-family="Poppins" font-weight="600" font-size="15">Episode 1 · XAUUSD</text>
+ <g transform="translate(30 262)">${bar(0,20,110,46)}${bar(50,20,110,46)}${bar(25,-14,110,46)}</g>`;
+ const S=[['Mark the London open and the first-hour range','লন্ডন খোলার সময় আর প্রথম এক ঘণ্টার range চিহ্নিত করা'],['Breakout confirmation and spotting fake breakouts','Breakout-এর confirmation, fake breakout চেনা'],['Where the stop loss goes, and how much to risk','Stop loss কোথায়, risk কত'],['Which days to skip this setup','কোন দিন এই setup বাদ দেবেন']];
+ $('st').innerHTML=S.map((t,i)=>`<div class="step"><i>${i+1}</i><span>${t[0]}<span class="bn">${t[1]}</span></span></div>`).join('');
+}
+
+// principles
+{
+ const ok='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c48f00" stroke-width="2.8"><path d="M4 12l5 5L20 6"/></svg>',x='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2b705" stroke-width="2.8"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ const Y=[['Write the rules first, then show them on the chart','নিয়ম আগে লিখে, তারপর chart-এ দেখাই'],['Say when a setup does not work','একটা setup কখন কাজ করে না, সেটাও বলি'],['Give a source for every number','প্রতিটা সংখ্যার সাথে সূত্র দিই'],['Keep every lesson free','প্রতিটা পাঠ ফ্রি রাখি']];
+ const N=[['Give buy/sell signals','Buy/Sell signal দিই না'],['Promise profit or win rates','Profit বা win-rate-এর প্রতিশ্রুতি দিই না'],["Manage anyone's account or take money",'কারো account চালাই না, টাকা নিই না'],['Say "100% sure"','"১০০% sure" জাতীয় কথা বলি না']];
+ const li=(m,t)=>`<li>${m}<span>${t[0]}<span class="bn">${t[1]}</span></span></li>`;
+ $('yes').innerHTML=Y.map(t=>li(ok,t)).join('');$('no').innerHTML=N.map(t=>li(x,t)).join('');
+}
+
+// scam phone + flags
+{
+ const msg=(y,w,txt,me)=>`<rect x="${me?318-w:22}" y="${y}" width="${w}" height="${txt.length*22+18}" rx="16" fill="${me?'#f2b705':'#222'}"/>`+txt.map((t,i)=>`<text x="${me?318-w+14:36}" y="${y+28+i*22}" font-family="Inter" font-size="14" font-weight="600" fill="${me?'#111':'#eee'}">${t}</text>`).join('');
+ $('ph').innerHTML=`<rect x="4" y="4" width="332" height="612" rx="44" fill="#111" stroke="#2a2a2a" stroke-width="3"/><rect x="16" y="16" width="308" height="588" rx="34" fill="#171717"/><rect x="125" y="26" width="90" height="22" rx="11" fill="#050505"/>
+ <circle cx="44" cy="84" r="18" fill="#333"/><text x="72" y="80" font-family="Poppins" font-weight="700" font-size="15" fill="#fff">VIP Gold &amp; Crypto Signals</text><text x="72" y="98" font-family="Inter" font-size="12" fill="#5ad19a">online</text><line x1="16" y1="118" x2="324" y2="118" stroke="#2a2a2a"/>
+ ${msg(138,250,['100% SURE SIGNAL','BUY GOLD NOW'])}${msg(214,260,['Guaranteed $200 profit','every day. Join VIP!'])}${msg(290,250,['Send $50 in USDT.','Only 3 seats left!'])}${msg(368,180,['Is it real?'],1)}${msg(420,270,['Give me your MT5 login,','I will trade for you.'])}
+ <g transform="translate(170 545) rotate(-8)"><rect x="-120" y="-30" width="240" height="60" rx="12" fill="#fff" stroke="#d6372b" stroke-width="4"/><text x="0" y="-2" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="22" fill="#d6372b">RED FLAG</text><text x="0" y="20" text-anchor="middle" font-family="Hind Siliguri" font-weight="700" font-size="15" fill="#d6372b">সতর্ক থাকুন</text></g>`;
+ const F=[['"100% sure" or guaranteed profit','"১০০% sure" বা গ্যারান্টি profit','No one can guarantee a market move. Real educators talk about risk.','কেউ মার্কেটের গ্যারান্টি দিতে পারে না। সৎ শিক্ষক risk নিয়ে কথা বলে।'],['Pay to join a "VIP" group','"VIP" গ্রুপে ঢুকতে টাকা','Urgency like "only 3 seats left" is a pressure tactic.','"মাত্র ৩টা সিট বাকি" — চাপ দেওয়ার কৌশল।'],['Asking for your login or password','login বা password চাওয়া','Never share your trading account login. "We trade for you" is a classic trap.','কখনো account-এর login দেবেন না। "আমরা ট্রেড করে দেব" পুরোনো ফাঁদ।'],['Crypto "doubling" and fake platforms','Crypto "ডাবল" আর ভুয়া প্ল্যাটফর্ম','"Send 1 BTC, get 2 back" and unregulated apps that block withdrawals.','"১ BTC পাঠান, ২ ফেরত পান" আর টাকা তুলতে না দেওয়া অ্যাপ।']];
+ $('flags').innerHTML=F.map(f=>`<div class="fl"><h3>${f[0]}<span class="bn">${f[1]}</span></h3><p>${f[2]}<span class="bn">${f[3]}</span></p></div>`).join('');
+}
+
+// rings
+{const c=2*Math.PI*50,set=(id,p)=>{const e=$(id);e.setAttribute('stroke-dasharray',`${c*p} ${c}`);e.setAttribute('transform','rotate(-90 60 60)')};set('r1',.89);set('r1b',.74);set('r2',.97);}
+
+// glossary
+{
+ const G=[['Pip','Smallest standard price step in a forex pair (0.0001 for EURUSD).','forex pair-এর ছোট্ট মূল্য-ধাপ।'],['Lot','Trade size unit. 1 standard forex lot = 100,000 units.','ট্রেডের সাইজের একক।'],['Spread','Gap between buy and sell price: your cost to enter.','কেনা-বেচার দামের পার্থক্য: ঢোকার খরচ।'],['Leverage','Borrowed exposure. It multiplies gains and losses.','ধার করা এক্সপোজার। লাভ-ক্ষতি দুটোই বাড়ায়।'],['Stop loss','A pre-set exit that caps your loss.','আগে থেকে ঠিক করা exit যা লস সীমিত রাখে।'],['Liquidity','Where orders sit. Price often reaches for it before moving.','যেখানে অর্ডার জমে থাকে। দাম প্রায়ই সেখানে যায়।'],['Drawdown','Drop from your account peak.','account-এর সর্বোচ্চ থেকে পতন।'],['Risk:Reward','What you risk versus what you aim to gain.','কত ঝুঁকি নিচ্ছেন বনাম কত লক্ষ্য।']];
+ $('glg').innerHTML=G.map(g=>`<div class="term"><b>${g[0]}</b><p>${g[1]}<span class="bn">${g[2]}</span></p></div>`).join('');
+}
+
+// faq
+{
+ const Q=[['Is the academy really free?','একাডেমি কি সত্যিই ফ্রি?','Yes. Every lesson is free on YouTube and Facebook. We do not sell signals, courses or account management.','হ্যাঁ। সব পাঠ YouTube আর Facebook-এ ফ্রি। আমরা signal, কোর্স বা account management বিক্রি করি না।'],
+ ['Do you give trading signals?','আপনারা কি signal দেন?','No. We teach how to read the chart and build your own rules.','না। আমরা chart পড়া আর নিজের নিয়ম বানানো শেখাই।'],
+ ['Is it only about gold?','শুধু কি গোল্ড নিয়ে?','Gold comes first, then Bitcoin, forex pairs, other crypto, silver and oil.','গোল্ড প্রথম, তারপর Bitcoin, forex pair, অন্যান্য crypto, silver আর oil।'],
+ ["I don't speak Bangla. Can I follow?",'বাংলা না জানলে কি বুঝব?','Yes. This site is fully in English, and trading terms in the videos are in English.','হ্যাঁ। সাইট পুরোটাই ইংরেজিতে, ভিডিওতে trading terms ইংরেজিতে।'],
+ ['Is this financial advice?','এটা কি financial advice?','No. All content is educational. Your trading decisions and their risk are your own.','না। সব কনটেন্ট শিক্ষামূলক। সিদ্ধান্ত আর ঝুঁকি আপনার নিজের।'],
+ ['Someone asked me for money using your name.','আপনাদের নামে কেউ টাকা চেয়েছে।','It is not us. We never ask for money, logins or account access.','সেটা আমরা নই। আমরা কখনো টাকা, login বা account access চাই না।']];
+ $('qs').innerHTML=Q.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}<span class="bn">${q[1]}</span></summary><p>${q[2]}</p><p class="bn">${q[3]}</p></details>`).join('');
+}
+}
+</script>
+</body>
+</html>
