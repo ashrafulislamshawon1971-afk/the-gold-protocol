@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Gold Protocol Academy</title>
+<title>The Gold Protocol Academy · Launching Soon | শীঘ্রই আসছে</title>
 <meta name="description" content="The Gold Protocol Academy: free trading education in English and Bangla by Auren Shawon. Gold first, then Bitcoin, forex, crypto, silver and oil. Learning paths, sourced facts, risk tools. No signals, no profit promises.">
 <meta name="theme-color" content="#0d0d0d">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="The Gold Protocol Academy">
+<meta property="og:title" content="The Gold Protocol Academy · Launching Soon">
 <meta property="og:description" content="Signal na, market bujhte shikhun. Free trading academy in English and Bangla. Trade, analyze, discipline.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 2 37 8v13c0 10-7 17-17 21C10 38 3 31 3 21V8z' fill='%23111' stroke='%23f2b705' stroke-width='3'/%3E%3Crect x='12' y='16' width='4' height='12' fill='%23f2b705'/%3E%3Crect x='18' y='12' width='4' height='16' fill='%23f2b705'/%3E%3Crect x='24' y='18' width='4' height='9' fill='%23f2b705'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,8 @@ nav ul a:hover{color:var(--gold3)}
 .btn.k{background:var(--ink);color:#fff}
 .btn.o{background:transparent;color:var(--ink)}
 .dark .btn.o{color:#fff;border-color:#fff}
-nav .btn{min-height:42px;padding:0 16px;font-size:14px}
+nav .btn{min-height:42px;padding:0 16px;font-size:14px;white-space:nowrap}
+.btn.k{flex-direction:row;justify-content:center;border-radius:12px}
 
 /* hero */
 .hero{overflow:hidden;background:#fff;padding-top:clamp(30px,4vw,60px);padding-bottom:0}
@@ -294,6 +295,18 @@ nav ul a[aria-current=page]{color:#111;box-shadow:inset 0 -3px 0 var(--gold);pad
 .tc small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .tc em{font:800 24px Poppins;font-style:normal;color:var(--gold3)}
 .phead{padding-block:clamp(48px,7vw,96px)}
+.soonpill{display:inline-flex;align-items:center;gap:10px;background:#111;color:#f2b705;font:800 13px Poppins;letter-spacing:1.5px;padding:9px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.soonpill i{width:9px;height:9px;border-radius:50%;background:#f2b705;box-shadow:0 0 0 0 rgba(242,183,5,.7);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(242,183,5,0)}100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}}
+@media(prefers-reduced-motion:reduce){.soonpill i{animation:none}}
+.learn{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;max-width:640px}
+.learn li{position:relative;padding:12px 14px 12px 40px;background:#fff;border:1.5px solid #eee3bf;border-radius:12px;font:500 14px/1.4 Poppins;color:var(--ink2)}
+.learn li:before{content:"";position:absolute;left:14px;top:15px;width:14px;height:14px;border-radius:4px;background:var(--gold);box-shadow:inset 0 0 0 3px #fff,0 0 0 1.5px var(--gold)}
+.learn b{display:block;color:var(--ink);font-weight:800}
+.learn .bn{display:block;margin-top:3px;font-size:13px}
+.nowlive{margin-top:16px;font:600 14px Poppins;color:var(--ink2)}
+.nowlive a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+@media(max-width:640px){.learn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -304,19 +317,26 @@ nav ul a[aria-current=page]{color:#111;box-shadow:inset 0 -3px 0 var(--gold);pad
     <span class="wm">The <span class="g">Gold</span> Protocol<small>ACADEMY</small></span>
   </a>
   <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="academy.html">Academy</a></li><li><a href="tools.html">Tools</a></li><li><a href="resources.html">Resources</a></li></ul>
-  <a class="btn k" href="https://youtube.com/@traderaurenshawon" target="_blank" rel="noopener">Start free</a>
+  <a class="btn k" href="https://www.facebook.com/share/1ABfqbz11r/" target="_blank" rel="noopener">Get notified</a>
 </div></nav>
 <header class="band hero" id="top"><div class="in">
   <div class="txt">
-    <span class="kick">FREE TRADING ACADEMY · ফ্রি ট্রেডিং একাডেমি</span>
+    <span class="soonpill"><i></i>LAUNCHING SOON · শীঘ্রই আসছে</span>
     <h1 style="margin-top:20px">The <span class="g">Gold</span><br>Protocol Academy</h1>
     <div class="tagl">TRADE<i>•</i>ANALYZE<i>•</i>DISCIPLINE</div>
     <div class="brush">সিগন্যাল না, <b>মার্কেট বুঝতে শিখুন</b></div>
-    <p class="lead">Learn to read the market, size every trade and protect your capital. Gold comes first, then Bitcoin, forex, crypto, silver and oil. Structured lessons in English and Bangla. Free, with no signals and no profit promises.
-      <span class="bn">মার্কেট পড়া, প্রতিটা ট্রেডের সাইজ ঠিক করা আর ক্যাপিটাল বাঁচানো শিখুন। আগে গোল্ড, তারপর Bitcoin, forex, crypto, silver আর oil। ইংরেজি ও বাংলায় ধাপে ধাপে পাঠ। সম্পূর্ণ ফ্রি, কোনো signal বা profit-এর প্রতিশ্রুতি ছাড়া।</span></p>
+    <p class="lead">Free lessons in English and Bangla are launching soon. Here is what you will learn:
+      <span class="bn">ইংরেজি আর বাংলায় ফ্রি পাঠ শীঘ্রই আসছে। এখানে যা শিখবেন:</span></p>
+    <ul class="learn">
+      <li><b>Read the gold chart</b> structure, trend and liquidity<span class="bn">গোল্ডের চার্ট পড়া: structure, trend, liquidity</span></li>
+      <li><b>Risk and lot size</b> stop loss, position size, capital protection<span class="bn">Risk আর lot size: SL, পজিশন সাইজ, ক্যাপিটাল বাঁচানো</span></li>
+      <li><b>Discipline</b> trading psychology, journal and review<span class="bn">ডিসিপ্লিন: সাইকোলজি, জার্নাল, রিভিউ</span></li>
+      <li><b>Stay safe</b> spot signal groups and trading scams<span class="bn">নিরাপদ থাকা: signal গ্রুপ আর scam চেনা</span></li>
+    </ul>
+    <p class="nowlive">Available now · এখনই পাবেন: <a href="tools.html">free session clock + lot calculator</a> · <a href="resources.html">scam guide &amp; glossary</a></p>
     <div class="cta">
-      <a class="btn p" href="academy.html">Start the free path · শুরু করুন</a>
-      <a class="btn o" href="https://youtube.com/@traderaurenshawon" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn p" href="https://www.facebook.com/share/1ABfqbz11r/" target="_blank" rel="noopener">Get notified · আপডেট পান</a>
+      <a class="btn o" href="tools.html">Try the free tools · ফ্রি টুল</a>
     </div>
     <div class="stats">
       <div>Free<small>Always · <span class="bn">সবসময় ফ্রি</span></small></div>
