@@ -295,6 +295,16 @@ nav ul a[aria-current=page]{color:#111;box-shadow:inset 0 -3px 0 var(--gold);pad
 .tc small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .tc em{font:800 24px Poppins;font-style:normal;color:var(--gold3)}
 .phead{padding-block:clamp(48px,7vw,96px)}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+@media(max-width:860px){.vids{grid-template-columns:1fr}}
+.vc{display:flex;flex-direction:column;background:#fff;border:1px solid #e7e2d3;border-radius:16px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 10px 26px rgba(0,0,0,.08);transition:transform .2s}
+.vc:hover{transform:translateY(-4px)}
+.vc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.vc .vb{padding:16px 18px 20px}
+.vc h3{margin:8px 0 10px;font-size:20px}
+.vp{display:inline-block;background:#111;color:#f2b705;font:800 11px Poppins;letter-spacing:1px;border-radius:6px;padding:4px 9px}
+.vw{font:700 14px Poppins;color:#b8860b;text-decoration:none}
+.vc.nx{justify-content:center;background:#111;color:#fff;border-color:#111}.vc.nx h3{color:#fff}
 </style>
 </head>
 <body>
@@ -307,7 +317,17 @@ nav ul a[aria-current=page]{color:#111;box-shadow:inset 0 -3px 0 var(--gold);pad
   <ul><li><a href="index.html">Home</a></li><li><a href="academy.html" aria-current="page">Academy</a></li><li><a href="tools.html">Tools</a></li><li><a href="resources.html">Resources</a></li></ul>
   <a class="btn k" href="https://www.facebook.com/share/1ABfqbz11r/" target="_blank" rel="noopener">Get notified</a>
 </div></nav>
-<header class="band dark phead"><div class="dsl"></div><div class="in"><span class="kick">THE ACADEMY</span><h1 style="margin-top:16px;font-size:clamp(36px,5vw,62px)">Curriculum &amp; course tracks</h1><span class="gbn">পাঠ্যক্রম ও কোর্স ট্র্যাক</span><p class="mut" style="margin-top:16px;max-width:40em">Three levels in a fixed order, and six market tracks led by gold. Lessons are coming soon and will be taught by Auren Shawon, free on YouTube.<span class="bn">তিনটা লেভেল নির্দিষ্ট ক্রমে, আর গোল্ড দিয়ে শুরু ছয়টা মার্কেট ট্র্যাক। পাঠগুলো শীঘ্রই আসছে, Auren Shawon শেখাবেন, YouTube-এ ফ্রি।</span></p></div></header><div class="goldline"></div>
+<header class="band dark phead"><div class="dsl"></div><div class="in"><span class="kick">THE ACADEMY</span><h1 style="margin-top:16px;font-size:clamp(36px,5vw,62px)">Curriculum &amp; course tracks</h1><span class="gbn">পাঠ্যক্রম ও কোর্স ট্র্যাক</span><p class="mut" style="margin-top:16px;max-width:40em">Three levels in a fixed order, and six market tracks led by gold. The first SMC lessons are live, taught by Auren Shawon, free on YouTube. More are coming.<span class="bn">তিনটা লেভেল নির্দিষ্ট ক্রমে, আর গোল্ড দিয়ে শুরু ছয়টা মার্কেট ট্র্যাক। প্রথম SMC পাঠগুলো চলে এসেছে, Auren Shawon শেখাচ্ছেন, YouTube-এ ফ্রি। আরো আসছে।</span></p></div></header><div class="goldline"></div>
+<section class="band" id="live"><div class="in">
+  <div class="head"><div><span class="kick">NOW LIVE · এখন চলছে</span><h2 style="margin-top:12px">SMC বাংলা · Free on YouTube</h2><span class="gbn">Smart Money Concept, Gold চার্টে, ধাপে ধাপে</span></div>
+  <p class="mut">The first lessons are out. Watch in order.<span class="bn">প্রথম পাঠগুলো চলে এসেছে। ক্রম অনুযায়ী দেখুন।</span></p></div>
+  <div class="vids">
+    <a class="vc" href="https://www.youtube.com/watch?v=9rh4VjotNsY" target="_blank" rel="noopener"><img src="smc-part1.jpg" alt="SMC বাংলা Part 1: BOS vs CHoCH" loading="lazy"><div class="vb"><span class="vp">PART 1</span><h3>BOS vs CHoCH কী?<span class="bn">মার্কেট স্ট্রাকচার পড়া</span></h3><span class="vw">▶ Watch · দেখুন</span></div></a>
+    <a class="vc" href="https://www.youtube.com/watch?v=BDSmBzYDkU4" target="_blank" rel="noopener"><img src="smc-part2.jpg" alt="SMC বাংলা Part 2: Liquidity" loading="lazy"><div class="vb"><span class="vp">PART 2 · NEW</span><h3>Liquidity: স্টপ লস কেন খায়?<span class="bn">Sweep আর আসল CHoCH</span></h3><span class="vw">▶ Watch · দেখুন</span></div></a>
+    <div class="vc nx"><div class="vb"><span class="vp">PART 3 · SOON</span><h3>Premium/Discount, OB, FVG<span class="bn">শীঘ্রই আসছে</span></h3><a class="vw" href="https://www.youtube.com/@traderaurenshawon?sub_confirmation=1" target="_blank" rel="noopener">🔔 Subscribe · সাবস্ক্রাইব</a></div></div>
+  </div>
+</div></section>
+
 
 <section class="band" id="paths"><div class="in">
   <div class="head">
